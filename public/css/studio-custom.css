@@ -1,0 +1,127 @@
+/* === ARCHIVO GENERADO POR VISUAL STUDIO KIT === */
+
+/* [vsk-rule:[data-vsk="el-5oyy7595l"]] */
+/* meta:{"page":"/","props":{"height":"405px","min-height":"0px","position":"relative","top":"67px"},"texture":null} */
+[data-vsk="el-5oyy7595l"] {
+  height: 405px !important;
+  min-height: 0px !important;
+  position: relative !important;
+  top: 67px !important;
+}
+/* [/vsk-rule] */
+
+/* [vsk-rule:[data-vsk="el-91azl5g3x"]] */
+/* meta:{"page":"/","props":{"position":"relative","top":"0px"},"texture":null} */
+[data-vsk="el-91azl5g3x"] {
+  position: relative !important;
+  top: 0px !important;
+}
+/* [/vsk-rule] */
+
+/* [vsk-rule:[data-vsk="el-4wgcsbwc5"]] */
+/* meta:{"page":"/","props":{"height":"104px","min-height":"0px"},"texture":null} */
+[data-vsk="el-4wgcsbwc5"] {
+  height: 104px !important;
+  min-height: 0px !important;
+}
+/* [/vsk-rule] */
+
+/* [vsk-rule:[data-vsk="el-5txfhlmqk"]] */
+/* meta:{"page":"/","props":{},"texture":{"enabled":true,"url":"assets/textura.webp","opacity":0.2,"size":"760px","bgColor":"","fixed":false}} */
+[data-vsk="el-5txfhlmqk"] {
+  position: relative;
+  overflow: hidden;
+}
+[data-vsk="el-5txfhlmqk"] > * {
+  position: relative;
+  z-index: 1;
+}
+[data-vsk="el-5txfhlmqk"]::before {
+  content: '';
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background-color: transparent !important;
+  background-image: url('../assets/textura.webp');
+  background-size: 760px 760px;
+  background-repeat: repeat;
+  opacity: 0.20;
+  pointer-events: none;
+  z-index: 0;
+}
+/* [/vsk-rule] */
+
+/* [vsk-rule:[data-vsk="el-5ruj212ev"]] */
+/* meta:{"page":"/","props":{},"texture":{"enabled":true,"url":"assets/textura.webp","opacity":0.2,"size":"760px","bgColor":"","fixed":false}} */
+[data-vsk="el-5ruj212ev"] {
+  position: relative;
+  overflow: hidden;
+}
+[data-vsk="el-5ruj212ev"] > * {
+  position: relative;
+  z-index: 1;
+}
+[data-vsk="el-5ruj212ev"]::before {
+  content: '';
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background-color: transparent !important;
+  background-image: url('../assets/textura.webp');
+  background-size: 760px 760px;
+  background-repeat: repeat;
+  opacity: 0.20;
+  pointer-events: none;
+  z-index: 0;
+}
+/* [/vsk-rule] */
+
+/* [vsk-rule:[data-vsk="el-lza6c65ys"]] */
+/* meta:{"page":"/","props":{},"texture":{"enabled":true,"url":"assets/textura.webp","opacity":0.2,"size":"760px","bgColor":"","fixed":false}} */
+[data-vsk="el-lza6c65ys"] {
+  position: relative;
+  overflow: hidden;
+}
+[data-vsk="el-lza6c65ys"] > * {
+  position: relative;
+  z-index: 1;
+}
+[data-vsk="el-lza6c65ys"]::before {
+  content: '';
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background-color: transparent !important;
+  background-image: url('../assets/textura.webp');
+  background-size: 760px 760px;
+  background-repeat: repeat;
+  opacity: 0.20;
+  pointer-events: none;
+  z-index: 0;
+}
+/* [/vsk-rule] */
+
+/* Ajuste responsive para iframes de altura <= 900px (itch.io 1440x810 / 1280x720) */
+@media (max-height: 900px) and (min-width: 961px) {
+  [data-vsk="el-5oyy7595l"] {
+    height: clamp(240px, 44dvh, 360px) !important;
+    top: 0px !important;
+  }
+  [data-vsk="el-91azl5g3x"] {
+    top: 0px !important;
+  }
+}
+
+/* En móvil y horizontal compacto (<= 960px ancho o <= 640px alto) liberar altura fija y offsets */
+@media (max-width: 960px), (max-height: 640px) {
+  [data-vsk="el-5oyy7595l"] {
+    height: auto !important;
+    top: 0px !important;
+  }
+  [data-vsk="el-91azl5g3x"] {
+    top: 0px !important;
+  }
+}

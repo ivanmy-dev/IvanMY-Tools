@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IvànMY Tools | Estudio Web Minimalista</title>
+  <meta name="description" content="Suite minimalista de herramientas web: GenQR (códigos QR estáticos), Comprimir (PDF, imágenes y documentos) y Convertir formatos en el navegador." />
+  <link rel="icon" type="image/png" href="./icon-ivanmytools.png" />
+  <link rel="alternate icon" href="./favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/studio-custom.css" data-vsk-custom-css="true" />
+  <script type="text/javascript" src="./vendor/gifshot.min.js"></script>
+</head>
+<body>
+  <div class="studio-shell is-home">
+    <!-- Top Bar minimalista (solo botón EN/ES arriba a la derecha) -->
+    <header class="studio-topbar">
+      <div class="studio-actions">
+        <button id="studio-lang-btn" class="studio-lang-btn" title="Cambiar idioma / Switch language">EN</button>
+      </div>
+    </header>
+
+    <!-- Workspace Views -->
+    <main class="studio-workspace">
+      <!-- 0. HOME VIEW (Banda superior oscura #111111, banda central texturizada ancho completo, footer oscuro #111111) -->
+      <section id="view-home" class="tool-view active" aria-label="Inicio de IvànMY Tools">
+        <div class="home-stage">
+          <div class="home-top-band">
+            <div class="home-intro" data-vsk="el-91azl5g3x">
+              <img src="./icon-ivanmytools.png" alt="IvànMY Tools" class="home-isotipo" />
+              <h1 class="home-title">IvànMY Tools</h1>
+            </div>
+          </div>
+
+          <div class="home-tools-band" data-vsk="el-5oyy7595l">
+            <svg id="home-liquid-svg" class="home-liquid-svg" aria-hidden="true">
+              <defs>
+                <filter id="liquid-goo" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="4.5" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    mode="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"
+                    result="goo"
+                  />
+                </filter>
+              </defs>
+              <g id="home-idle-layer"></g>
+              <g id="home-liquid-dark" filter="url(#liquid-goo)"></g>
+              <g id="home-liquid-cream" filter="url(#liquid-goo)"></g>
+            </svg>
+            <nav class="home-tools-row" aria-label="Herramientas disponibles">
+              <button class="home-tool-btn" data-open-tool="qr" type="button">
+                <span class="home-tool-icon-wrap">
+                  <img src="./icon-genqr.png" alt="Códigos QR" class="home-tool-img" />
+                </span>
+                <span class="home-tool-label" data-i18n="home-qr-label">Códigos QR</span>
+              </button>
+
+              <button class="home-tool-btn" data-open-tool="compressor" type="button">
+                <span class="home-tool-icon-wrap">
+                  <img src="./icon-compresor.png" alt="Comprimir" class="home-tool-img" />
+                </span>
+                <span class="home-tool-label" data-i18n="home-comp-label">Comprimir</span>
+              </button>
+
+              <button class="home-tool-btn" data-open-tool="converter" type="button">
+                <span class="home-tool-icon-wrap">
+                  <img src="./icon-convertidor.png" alt="Convertir" class="home-tool-img" />
+                </span>
+                <span class="home-tool-label" data-i18n="home-conv-label">Convertir</span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. GENQR VIEW (Contenedores altura fija + círculos de color flotantes + volver arriba del bloque) -->
+      <section id="view-qr" class="tool-view" aria-label="Generador de Códigos QR">
+        <div id="qr-layout" class="qr-layout">
+          <div class="qr-workspace-group">
+            <div class="tool-back-row">
+              <button class="studio-back-btn" data-go-home type="button" aria-label="Volver al inicio">
+                <span>←</span>
+                <span data-i18n="nav-back">Volver</span>
+              </button>
+            </div>
+
+            <div class="qr-panels-row">
+              <aside class="qr-controls-panel">
+                <div class="panel-intro" data-vsk="el-5txfhlmqk">
+                  <h1 data-i18n="qr-title" data-vsk="el-n5s2wrs3y">GenQR</h1>
+                  <p data-i18n="qr-subtitle">Crea tu QR en 3 pasos simples.</p>
+                </div>
+
+                <!-- Barra de 3 pasos centrada -->
+                <div class="qr-stepper" role="tablist" aria-label="Pasos de creación">
+                  <button class="qr-step-tab active" data-qr-step="1" type="button" role="tab" aria-selected="true">
+                    <span class="step-num">1</span>
+                    <span data-i18n="step-1-short">Enlace</span>
+                  </button>
+                  <button class="qr-step-tab" data-qr-step="2" type="button" role="tab" aria-selected="false">
+                    <span class="step-num">2</span>
+                    <span data-i18n="step-2-short">Diseño</span>
+                  </button>
+                  <button class="qr-step-tab" data-qr-step="3" type="button" role="tab" aria-selected="false">
+                    <span class="step-num">3</span>
+                    <span data-i18n="step-3-short">Descargar</span>
+                  </button>
+                </div>
+
+                <div class="controls-scroll">
+                  <!-- PASO 1: ENLACE -->
+                  <div class="qr-step-pane active" data-qr-pane="1">
+                    <div class="card-group" data-vsk="el-5ruj212ev">
+                      <div class="group-heading-row">
+                        <h2 class="group-heading" data-i18n="sec-content">1. Enlace</h2>
+                        <span id="link-corner-badge" class="link-corner-badge hidden-el"></span>
+                      </div>
+                      <div class="field">
+                        <textarea id="qr-data" rows="4" data-i18n-placeholder="placeholder-data" placeholder="Pega tu enlace aquí..." data-vsk="el-4wgcsbwc5"></textarea>
+                      </div>
+
+                      <div class="checkbox-stack">
+                        <label class="check-row">
+                          <input type="checkbox" id="clean-url" />
+                          <span class="check-box"></span>
+                          <span class="check-label">
+                            <span data-i18n="opt-clean">Limpiar enlace</span>
+                            <span class="info-tip" data-i18n-tooltip="tooltip-clean" data-tooltip="Quita códigos de rastreo (utm, igsh, fbclid, si...) para que el QR tenga menos cuadritos y se escanee mejor.">ⓘ</span>
+                          </span>
+                        </label>
+
+                        <label class="check-row">
+                          <input type="checkbox" id="shorten-url" />
+                          <span class="check-box"></span>
+                          <span class="check-label">
+                            <span data-i18n="opt-shorten">Acortar URL</span>
+                            <span class="info-tip" data-i18n-tooltip="tooltip-shorten" data-tooltip="Reduce enlaces muy largos usando is.gd.">ⓘ</span>
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="step-nav-row step-nav-end">
+                      <button id="qr-next-step1-btn" class="btn btn-primary" data-qr-goto="2" type="button" disabled>
+                        <span data-i18n="btn-next-design">Siguiente: Diseño →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PASO 2: DISEÑO (Acordeón cerrado por defecto, nunca scroll) -->
+                  <div class="qr-step-pane" data-qr-pane="2">
+                    <div class="qr-accordion">
+                      <!-- Sección 1: Forma y Esquinas -->
+                      <div class="qr-acc-item" data-qr-acc="shape">
+                        <button class="qr-acc-trigger" type="button" aria-expanded="false">
+                          <span class="qr-acc-title" data-i18n="acc-shape">Forma y Esquinas</span>
+                          <span class="qr-acc-meta">
+                            <span id="acc-shape-summary" class="qr-acc-summary" data-i18n="opt-dot-rounded">Redondeado</span>
+                            <span class="qr-acc-chevron" aria-hidden="true">▾</span>
+                          </span>
+                        </button>
+                        <div class="qr-acc-body">
+                          <div class="visual-picker-block">
+                            <span class="visual-picker-label" data-i18n="label-dots-type">Puntos del cuerpo</span>
+                            <div id="dots-type-picker" class="shape-grid-6" role="radiogroup" aria-label="Forma de los puntos">
+                              <button type="button" class="shape-tile" data-dots-type="square" title="Cuadrado">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/>
+                                  <rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>
+                                </svg>
+                              </button>
+                              <button type="button" class="shape-tile active" data-dots-type="rounded" title="Redondeado">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/>
+                                  <rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/>
+                                </svg>
+                              </button>
+                              <button type="button" class="shape-tile" data-dots-type="extra-rounded" title="Extra Redondeado">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <rect x="3" y="3" width="8" height="18" rx="4"/><rect x="13" y="3" width="8" height="8" rx="4"/>
+                                  <rect x="13" y="13" width="8" height="8" rx="4"/>
+                                </svg>
+                              </button>
+                              <button type="button" class="shape-tile" data-dots-type="dots" title="Puntos">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <circle cx="7" cy="7" r="3.6"/><circle cx="17" cy="7" r="3.6"/>
+                                  <circle cx="7" cy="17" r="3.6"/><circle cx="17" cy="17" r="3.6"/>
+                                </svg>
+                              </button>
+                              <button type="button" class="shape-tile" data-dots-type="classy" title="Líneas Fluidas">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <path d="M3 3h8v8H6a3 3 0 0 1-3-3V3zm10 0h5a3 3 0 0 1 3 3v5h-8V3zM3 13h8v8H3v-8zm10 0h8v5a3 3 0 0 1-3 3h-5v-8z"/>
+                                </svg>
+                              </button>
+                              <button type="button" class="shape-tile" data-dots-type="classy-rounded" title="Líneas Suaves">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                                  <path d="M3 6a3 3 0 0 1 3-3h5v8H3V6zm10-3h5a3 3 0 0 1 3 3v5h-8V3zM3 13h8v8H6a3 3 0 0 1-3-3v-5zm10 0h8v5a3 3 0 0 1-3 3h-5v-8z"/>
+                                </svg>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="corners-visual-row">
+                            <div class="visual-picker-block">
+                              <span class="visual-picker-label" data-i18n="label-eye-frame">Esquinas (Marco)</span>
+                              <div id="corners-square-picker" class="shape-grid-3" role="radiogroup" aria-label="Marco de esquinas">
+                                <button type="button" class="shape-tile" data-corner-square="square" title="Cuadrado">
+                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16"/>
+                                  </svg>
+                                </button>
+                                <button type="button" class="shape-tile active" data-corner-square="extra-rounded" title="Suave">
+                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                    <rect x="4" y="4" width="16" height="16" rx="5"/>
+                                  </svg>
+                                </button>
+                                <button type="button" class="shape-tile" data-corner-square="dot" title="Circular">
+                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="8"/>
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+
+                            <div class="visual-picker-block">
+                              <span class="visual-picker-label" data-i18n="label-eye-dot">Centro</span>
+                              <div id="corners-dot-picker" class="shape-grid-2" role="radiogroup" aria-label="Centro de esquinas">
+                                <button type="button" class="shape-tile" data-corner-dot="square" title="Cuadrado">
+                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <rect x="6" y="6" width="12" height="12"/>
+                                  </svg>
+                                </button>
+                                <button type="button" class="shape-tile active" data-corner-dot="dot" title="Circular">
+                                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="6"/>
+                                  </svg>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Sección 2: Icono Central (corrección automática) -->
+                      <div class="qr-acc-item" data-qr-acc="logo">
+                        <button class="qr-acc-trigger" type="button" aria-expanded="false">
+                          <span class="qr-acc-title" data-i18n="acc-logo">Icono Central</span>
+                          <span class="qr-acc-meta">
+                            <span id="logo-name-display" class="qr-acc-summary" data-i18n="logo-empty-txt">Sin logo</span>
+                            <span class="qr-acc-chevron" aria-hidden="true">▾</span>
+                          </span>
+                        </button>
+                        <div class="qr-acc-body">
+                          <div class="field">
+                            <div class="logo-upload-row">
+                              <label class="upload-drop-btn">
+                                <span data-i18n="btn-upload">Subir Logo / Imagen (Opcional)</span>
+                                <input type="file" id="logo-file" accept="image/*" />
+                              </label>
+                              <button type="button" id="remove-logo" class="btn-link-danger hidden-el" data-i18n="btn-remove-logo">Quitar</button>
+                            </div>
+                          </div>
+
+                          <div id="logo-settings" class="logo-settings-box is-disabled">
+                            <div class="grid-2">
+                              <div class="field">
+                                <label for="logo-size"><span data-i18n="label-logo-size">Tamaño del icono</span> (<span id="logo-size-val">0.3</span>)</label>
+                                <input type="range" id="logo-size" min="0.15" max="0.45" step="0.05" value="0.3" disabled />
+                              </div>
+                              <div class="field">
+                                <label for="logo-margin"><span data-i18n="label-logo-margin">Margen</span> (<span id="logo-margin-val">10</span>px)</label>
+                                <input type="range" id="logo-margin" min="0" max="30" step="1" value="10" disabled />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="step-nav-row">
+                      <button class="btn btn-secondary" data-qr-goto="1" type="button">
+                        <span data-i18n="btn-prev">← Atrás</span>
+                      </button>
+                      <button class="btn btn-primary" data-qr-goto="3" type="button">
+                        <span data-i18n="btn-next-export">Siguiente: Descargar →</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- PASO 3: CREAR Y DESCARGAR FORMATOS (Grid 2x2 compacto) -->
+                  <div class="qr-step-pane" data-qr-pane="3">
+                    <div class="card-group">
+                      <h2 class="group-heading" data-i18n="download-title">3. Crear y Descargar</h2>
+                      <div class="export-grid-2x2">
+                        <div class="export-tile">
+                          <div class="export-tile-head">
+                            <strong>PNG</strong>
+                          </div>
+                          <p data-i18n="hint-png-short">Fondo transparente</p>
+                          <button id="download-png" class="btn btn-secondary btn-fmt-tile" type="button" data-i18n="btn-dl-short">Descargar</button>
+                        </div>
+
+                        <div class="export-tile">
+                          <div class="export-tile-head">
+                            <strong>JPG</strong>
+                          </div>
+                          <p data-i18n="hint-jpg-short">Fondo sólido</p>
+                          <button id="download-jpg" class="btn btn-secondary btn-fmt-tile" type="button" data-i18n="btn-dl-short">Descargar</button>
+                        </div>
+
+                        <div class="export-tile">
+                          <div class="export-tile-head">
+                            <strong>SVG</strong>
+                            <label class="check-row check-mini">
+                              <input type="checkbox" id="svg-bg-active" checked />
+                              <span class="check-box"></span>
+                              <span class="check-label" data-i18n="opt-svg-bg-short">Fondo</span>
+                            </label>
+                          </div>
+                          <p data-i18n="hint-svg-short">Vectorial puro</p>
+                          <button id="download-svg" class="btn btn-secondary btn-fmt-tile" type="button" data-i18n="btn-dl-short">Descargar</button>
+                        </div>
+
+                        <div class="export-tile">
+                          <div class="export-tile-head">
+                            <strong>GIF</strong>
+                          </div>
+                          <p data-i18n="hint-gif-short">Degradado animado</p>
+                          <button id="download-gif" class="btn btn-secondary btn-fmt-tile" type="button" data-i18n="btn-export-short">Exportar</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="step-nav-row step-nav-end">
+                      <button class="btn btn-secondary" data-qr-goto="2" type="button">
+                        <span data-i18n="btn-prev">← Atrás</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Visualizador en vivo + círculos de color flotantes afuera (solo Fondo y Más) -->
+              <div id="qr-preview-stage" class="qr-stage">
+                <div class="preview-card" data-vsk="el-lza6c65ys">
+                  <div class="preview-head-row">
+                    <span class="pill-badge" data-i18n="badge-preview" data-vsk="el-kgdmoz63f">VISTA PREVIA</span>
+                    <span id="contrast-warning" class="contrast-corner-pill hidden-el" data-i18n="warn-contrast-short" title="Contraste bajo entre puntos y fondo: prueba colores más contrastados.">⚠️ Contraste bajo</span>
+                  </div>
+
+                  <div id="qr-preview" class="qr-preview-box"></div>
+
+                  <div class="qr-meta">
+                    <span id="char-counter">0 caracteres</span>
+                    <span>•</span>
+                    <span id="qr-size-indicator" data-i18n="size-auto">Densidad: Auto</span>
+                  </div>
+                </div>
+
+                <!-- Círculos flotantes de color fuera del contenedor (Fondo y Más) -->
+                <div class="qr-color-dock" aria-label="Colores rápidos">
+                  <div class="dock-item">
+                    <label class="dock-circle" title="Color de fondo">
+                      <input type="color" id="bg-color" value="#ffffff" />
+                    </label>
+                    <span class="dock-label" data-i18n="quick-bg-color">Fondo</span>
+                  </div>
+
+                  <div class="dock-item">
+                    <button id="toggle-color-drawer-btn" class="dock-circle dock-circle-btn" type="button" aria-expanded="false" title="Color del QR, degradado y esquinas">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+                        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                      </svg>
+                    </button>
+                    <span class="dock-label" data-i18n="btn-more-colors">Más</span>
+                  </div>
+
+                  <!-- Popover flotante a la derecha de los círculos (Sólido muestra color sólido; Degradado muestra degradado) -->
+                  <div id="preview-color-drawer" class="color-popover hidden-el">
+                    <div class="popover-head">
+                      <span data-i18n="popover-color-title">Estilo de color</span>
+                      <button id="close-color-drawer-btn" class="popover-close" type="button" aria-label="Cerrar">✕</button>
+                    </div>
+
+                    <div class="field">
+                      <div class="segmented-group">
+                        <label class="seg-opt">
+                          <input type="radio" name="dots-color-type" value="single" checked />
+                          <span data-i18n="val-solid">Sólido</span>
+                        </label>
+                        <label class="seg-opt">
+                          <input type="radio" name="dots-color-type" value="gradient" />
+                          <span data-i18n="val-gradient">Degradado</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="popover-mode-slot">
+                      <div id="dots-single-color-wrapper" class="popover-section">
+                        <label class="popover-color-pill popover-color-pill-full">
+                          <input type="color" id="dots-color" value="#111111" />
+                          <span data-i18n="label-color">Color del QR</span>
+                        </label>
+                      </div>
+
+                      <div id="dots-gradient-wrapper" class="popover-section hidden-el">
+                        <div class="grid-2">
+                          <label class="popover-color-pill">
+                            <input type="color" id="dots-grad-color1" value="#111111" />
+                            <span data-i18n="label-grad-start">Inicio</span>
+                          </label>
+                          <label class="popover-color-pill">
+                            <input type="color" id="dots-grad-color2" value="#525252" />
+                            <span data-i18n="label-grad-end">Fin</span>
+                          </label>
+                        </div>
+                        <div class="grid-2" style="margin-top: 8px;">
+                          <div class="field">
+                            <label for="dots-grad-type" data-i18n="label-grad-style">Tipo</label>
+                            <select id="dots-grad-type">
+                              <option value="linear" data-i18n="val-linear">Lineal</option>
+                              <option value="radial" data-i18n="val-radial">Radial</option>
+                            </select>
+                          </div>
+                          <div class="field" id="dots-grad-angle-wrapper">
+                            <label for="dots-grad-angle"><span data-i18n="label-grad-angle">Ángulo</span> (<span id="dots-grad-angle-val">45</span>°)</label>
+                            <input type="range" id="dots-grad-angle" min="0" max="360" value="45" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <label class="check-row" style="margin-top: 2px;">
+                      <input type="checkbox" id="same-eye-color" />
+                      <span class="check-box"></span>
+                      <span class="check-label" data-i18n="opt-same-eye">Mismo color en esquinas</span>
+                    </label>
+
+                    <div id="custom-eye-colors" class="grid-2 popover-section">
+                      <label class="popover-color-pill">
+                        <input type="color" id="corners-square-color" value="#111111" />
+                        <span data-i18n="label-eye-frame-color">Marco</span>
+                      </label>
+                      <label class="popover-color-pill">
+                        <input type="color" id="corners-dot-color" value="#111111" />
+                        <span data-i18n="label-eye-dot-color">Centro</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. COMPRESOR VIEW (1 paso intuitivo, sin scrollbars, resumen siempre visible y centrado) -->
+      <section id="view-compressor" class="tool-view" aria-label="Compresor de Archivos">
+        <div class="qr-layout">
+          <div class="qr-workspace-group">
+            <div class="tool-back-row">
+              <button class="studio-back-btn" data-go-home type="button" aria-label="Volver al inicio">
+                <span>←</span>
+                <span data-i18n="nav-back">Volver</span>
+              </button>
+            </div>
+
+            <div class="qr-panels-row">
+              <aside class="qr-controls-panel">
+                <div class="panel-intro">
+                  <h1 data-i18n="comp-title">Comprimir</h1>
+                  <p data-i18n="comp-subtitle">Reduce el peso de tus archivos.</p>
+                </div>
+
+                <div class="controls-scroll">
+                  <div class="comp-single-controls">
+                    <div class="card-group comp-card-compact">
+                      <div class="group-heading-row">
+                        <h2 class="group-heading" data-i18n="comp-sec-file">Archivo</h2>
+                        <div style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                          <button id="comp-clear-btn" class="btn-link-danger comp-clear-inline hidden-el" type="button" data-i18n="comp-clear">Cambiar</button>
+                          <span id="comp-file-corner-badge" class="link-corner-badge hidden-el"></span>
+                        </div>
+                      </div>
+
+                      <label id="comp-dropzone" class="comp-upload-bar" for="comp-file-input">
+                        <input type="file" id="comp-file-input" multiple accept=".pdf,.docx,.pptx,.xlsx,.odt,.odp,.ods,.doc,.ppt,.xls,.rtf,.txt,.csv,.tsv,.json,.xml,.svg,.wav,image/*" />
+                        <svg class="comp-dropzone-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span id="comp-drop-title" class="comp-dropzone-title" data-i18n="comp-drop-title">Subir archivo(s) o arrastrar aquí</span>
+                      </label>
+
+                      <div id="comp-action-feedback" class="comp-feedback-line" data-i18n="comp-hint-idle">Selecciona o arrastra un archivo para comenzar.</div>
+                    </div>
+
+                    <div class="card-group comp-card-compact">
+                      <h2 class="group-heading" data-i18n="comp-level-label">Ajustes</h2>
+                      <div id="comp-level-wrap" class="popover-section">
+                        <div class="level-grid">
+                          <label class="level-card">
+                            <input type="radio" name="comp-level" value="baja" />
+                            <div class="level-card-body">
+                              <strong data-i18n="comp-lvl-low">Baja</strong>
+                              <span data-i18n="comp-lvl-low-desc">Más calidad</span>
+                            </div>
+                          </label>
+                          <label class="level-card">
+                            <input type="radio" name="comp-level" value="media" checked />
+                            <div class="level-card-body">
+                              <strong data-i18n="comp-lvl-med">Media</strong>
+                              <span data-i18n="comp-lvl-med-desc">Equilibrado</span>
+                            </div>
+                          </label>
+                          <label class="level-card">
+                            <input type="radio" name="comp-level" value="alta" />
+                            <div class="level-card-body">
+                              <strong data-i18n="comp-lvl-high">Alta</strong>
+                              <span data-i18n="comp-lvl-high-desc">Menor peso</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="comp-bottom-stack">
+                      <div id="comp-formats-popover" class="comp-formats-popover hidden-el">
+                        <div class="popover-head">
+                          <span data-i18n="comp-formats-title">Formatos admitidos</span>
+                          <button id="comp-formats-close" class="popover-close" type="button" aria-label="Cerrar">✕</button>
+                        </div>
+                        <div class="comp-formats-chips">
+                          <span>.PDF</span>
+                          <span>.DOCX</span>
+                          <span>.PPTX</span>
+                          <span>.XLSX</span>
+                          <span>.ODT</span>
+                          <span>.ODP</span>
+                          <span>.ODS</span>
+                          <span>.DOC</span>
+                          <span>.PPT</span>
+                          <span>.XLS</span>
+                          <span>.JPG</span>
+                          <span>.PNG</span>
+                          <span>.WEBP</span>
+                          <span>.SVG</span>
+                          <span>.BMP</span>
+                          <span>.GIF</span>
+                          <span>.TXT</span>
+                          <span>.CSV</span>
+                          <span>.RTF</span>
+                        </div>
+                        <p class="comp-formats-note" data-i18n="comp-fmt-list-note">Excluye .zip, .rar y .7z</p>
+                      </div>
+                      <button id="comp-formats-btn" class="comp-pill-btn" type="button" data-i18n="comp-formats-btn">Formatos admitidos</button>
+                      <button id="comp-run-btn" class="btn btn-primary comp-run-full" type="button" disabled>
+                        <span data-i18n="comp-btn-run">Comprimir</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Visualizador / Resumen derecho siempre visible y centrado -->
+              <div class="qr-stage">
+                <div class="preview-card comp-summary-card">
+                  <div class="preview-head-row comp-head-centered">
+                    <span class="pill-badge" data-i18n="comp-badge-summary">RESULTADO</span>
+                  </div>
+
+                  <div class="comp-summary-box">
+                    <div id="comp-active-state" class="comp-active-state">
+                      <div class="comp-file-summary-centered">
+                        <span class="comp-file-badge" id="comp-detected-type" data-i18n="comp-type-idle">ARCHIVO</span>
+                        <div id="comp-file-name" class="comp-file-name" data-i18n="comp-no-file">Ningún archivo seleccionado</div>
+                      </div>
+
+                      <div class="stats-grid">
+                        <div class="stat-box">
+                          <span class="stat-label" data-i18n="comp-stat-orig">Original</span>
+                          <strong id="comp-stat-orig-val">—</strong>
+                        </div>
+                        <div class="stat-box">
+                          <span class="stat-label" data-i18n="comp-stat-new">Final</span>
+                          <strong id="comp-stat-new-val">—</strong>
+                        </div>
+                        <div class="stat-box stat-highlight">
+                          <span class="stat-label" data-i18n="comp-stat-save">Ahorro</span>
+                          <strong id="comp-stat-save-val">—</strong>
+                        </div>
+                      </div>
+
+                      <div class="comp-progress-wrap">
+                        <div class="comp-progress-top">
+                          <span id="comp-status-text" data-i18n="comp-status-idle">Esperando archivo</span>
+                          <span id="comp-progress-pct">0%</span>
+                        </div>
+                        <div class="progress-track">
+                          <div id="comp-progress-fill" class="progress-fill"></div>
+                        </div>
+                      </div>
+
+                      <div id="comp-note" class="comp-note" data-i18n="comp-hint-idle">Selecciona o arrastra un archivo para comenzar.</div>
+                    </div>
+                  </div>
+
+                  <div class="comp-bottom-stack">
+                    <button id="comp-preview-btn" class="comp-pill-btn" type="button" disabled data-i18n="comp-btn-preview">Vista previa</button>
+                    <button id="comp-download-again" class="btn btn-primary comp-dl-btn" type="button" disabled data-i18n="comp-btn-download">Descargar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal de vista previa antes de descargar -->
+        <div id="comp-preview-modal" class="comp-preview-modal hidden-el" role="dialog" aria-modal="true" aria-labelledby="comp-modal-title">
+          <div class="comp-modal-card">
+            <div class="comp-modal-head">
+              <div class="comp-modal-title-wrap">
+                <span id="comp-modal-title" class="comp-modal-title">archivo.jpg</span>
+                <span id="comp-modal-stats" class="comp-modal-stats"></span>
+              </div>
+              <button id="comp-modal-close" class="popover-close" type="button" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="comp-modal-stage">
+              <img id="comp-modal-img" alt="Vista previa del archivo comprimido" />
+            </div>
+
+            <div class="comp-modal-foot">
+              <div class="segmented-group comp-modal-toggle">
+                <label class="seg-opt">
+                  <input type="radio" name="comp-modal-view" value="compressed" checked />
+                  <span data-i18n="comp-modal-comp">Comprimido</span>
+                </label>
+                <label class="seg-opt">
+                  <input type="radio" name="comp-modal-view" value="original" />
+                  <span data-i18n="comp-modal-orig">Original</span>
+                </label>
+              </div>
+
+              <div id="comp-modal-nav" class="comp-modal-nav hidden-el">
+                <button id="comp-modal-prev" class="btn btn-secondary btn-sm-nav" type="button">←</button>
+                <span id="comp-modal-counter">1 / 1</span>
+                <button id="comp-modal-next" class="btn btn-secondary btn-sm-nav" type="button">→</button>
+              </div>
+
+              <button id="comp-modal-download" class="btn btn-primary btn-sm-dl" type="button" data-i18n="comp-btn-download">Descargar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CONVERTIDOR VIEW (Mismo diseño de 2 paneles que Compresor) -->
+      <section id="view-converter" class="tool-view" aria-label="Convertidor de Archivos">
+        <div class="qr-layout">
+          <div class="qr-workspace-group">
+            <div class="tool-back-row">
+              <button class="studio-back-btn" data-go-home type="button" aria-label="Volver al inicio">
+                <span>←</span>
+                <span data-i18n="nav-back">Volver</span>
+              </button>
+            </div>
+
+            <div class="qr-panels-row">
+              <aside class="qr-controls-panel">
+                <div class="panel-intro">
+                  <h1 data-i18n="conv-title">Convertir</h1>
+                  <p data-i18n="conv-subtitle">Cambia el formato de tus archivos.</p>
+                </div>
+
+                <div class="controls-scroll">
+                  <div class="comp-single-controls">
+                    <div class="card-group comp-card-compact">
+                      <div class="group-heading-row">
+                        <h2 class="group-heading" data-i18n="conv-sec-file">Archivo</h2>
+                        <div style="display: inline-flex; align-items: center; gap: 6px; min-width: 0;">
+                          <button id="conv-clear-btn" class="btn-link-danger comp-clear-inline hidden-el" type="button" data-i18n="conv-clear">Cambiar</button>
+                          <span id="conv-file-corner-badge" class="link-corner-badge hidden-el"></span>
+                        </div>
+                      </div>
+
+                      <label id="conv-dropzone" class="comp-upload-bar" for="conv-file-input">
+                        <input type="file" id="conv-file-input" multiple accept=".pdf,.docx,.pptx,.xlsx,.csv,.json,.txt,.md,.html,.htm,.svg,.bmp,.gif,image/*" />
+                        <svg class="comp-dropzone-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                          <polyline points="17 8 12 3 7 8"></polyline>
+                          <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <span id="conv-drop-title" class="comp-dropzone-title" data-i18n="conv-drop-title">Subir archivo(s) o arrastrar aquí</span>
+                      </label>
+
+                      <div id="conv-action-feedback" class="comp-feedback-line" data-i18n="conv-hint-idle">Selecciona o arrastra un archivo para comenzar.</div>
+                    </div>
+
+                    <div class="card-group comp-card-compact">
+                      <h2 class="group-heading" data-i18n="conv-target-label">Convertir a</h2>
+                      <div id="conv-target-wrap" class="popover-section is-disabled">
+                        <div class="field">
+                          <select id="conv-target-select" aria-label="Formato de destino" disabled>
+                            <option value="">—</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="comp-bottom-stack">
+                      <div id="conv-formats-popover" class="comp-formats-popover hidden-el">
+                        <div class="popover-head">
+                          <span data-i18n="conv-formats-title">Conversiones admitidas</span>
+                          <button id="conv-formats-close" class="popover-close" type="button" aria-label="Cerrar">✕</button>
+                        </div>
+                        <div class="comp-formats-chips">
+                          <span>.PDF</span>
+                          <span>.DOCX</span>
+                          <span>.PPTX</span>
+                          <span>.XLSX</span>
+                          <span>.CSV</span>
+                          <span>.JSON</span>
+                          <span>.TXT</span>
+                          <span>.MD</span>
+                          <span>.HTML</span>
+                          <span>.PNG</span>
+                          <span>.JPG</span>
+                          <span>.WEBP</span>
+                          <span>.SVG</span>
+                          <span>.BMP</span>
+                          <span>.GIF</span>
+                        </div>
+                        <p class="comp-formats-note" data-i18n="conv-fmt-list-note">Se muestran solo formatos compatibles</p>
+                      </div>
+                      <button id="conv-formats-btn" class="comp-pill-btn" type="button" data-i18n="conv-formats-btn">Formatos admitidos</button>
+                      <button id="conv-run-btn" class="btn btn-primary comp-run-full" type="button" disabled>
+                        <span data-i18n="conv-btn-run">Convertir</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Visualizador / Resumen derecho siempre visible y centrado -->
+              <div class="qr-stage">
+                <div class="preview-card comp-summary-card">
+                  <div class="preview-head-row comp-head-centered">
+                    <span class="pill-badge" data-i18n="conv-badge-summary">RESULTADO</span>
+                  </div>
+
+                  <div class="comp-summary-box">
+                    <div id="conv-active-state" class="comp-active-state">
+                      <div class="comp-file-summary-centered">
+                        <span class="comp-file-badge" id="conv-detected-type" data-i18n="conv-type-idle">ARCHIVO</span>
+                        <div id="conv-file-name" class="comp-file-name" data-i18n="conv-no-file">Ningún archivo seleccionado</div>
+                      </div>
+
+                      <div class="stats-grid">
+                        <div class="stat-box">
+                          <span class="stat-label" data-i18n="conv-stat-orig">Origen</span>
+                          <strong id="conv-stat-orig-val">—</strong>
+                        </div>
+                        <div class="stat-box">
+                          <span class="stat-label" data-i18n="conv-stat-dest">Destino</span>
+                          <strong id="conv-stat-dest-val">—</strong>
+                        </div>
+                        <div class="stat-box stat-highlight">
+                          <span class="stat-label" data-i18n="conv-stat-new">Final</span>
+                          <strong id="conv-stat-new-val">—</strong>
+                        </div>
+                      </div>
+
+                      <div class="comp-progress-wrap">
+                        <div class="comp-progress-top">
+                          <span id="conv-status-text" data-i18n="conv-status-idle">Esperando archivo</span>
+                          <span id="conv-progress-pct">0%</span>
+                        </div>
+                        <div class="progress-track">
+                          <div id="conv-progress-fill" class="progress-fill"></div>
+                        </div>
+                      </div>
+
+                      <div id="conv-note" class="comp-note" data-i18n="conv-hint-idle">Selecciona o arrastra un archivo para comenzar.</div>
+                    </div>
+                  </div>
+
+                  <div class="comp-bottom-stack">
+                    <button id="conv-preview-btn" class="comp-pill-btn" type="button" disabled data-i18n="conv-btn-preview">Vista previa</button>
+                    <button id="conv-download-btn" class="btn btn-primary comp-dl-btn" type="button" disabled data-i18n="conv-btn-download">Descargar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal de vista previa antes de descargar -->
+        <div id="conv-preview-modal" class="comp-preview-modal hidden-el" role="dialog" aria-modal="true" aria-labelledby="conv-modal-title">
+          <div class="comp-modal-card">
+            <div class="comp-modal-head">
+              <div class="comp-modal-title-wrap">
+                <span id="conv-modal-title" class="comp-modal-title">archivo.png</span>
+                <span id="conv-modal-stats" class="comp-modal-stats"></span>
+              </div>
+              <button id="conv-modal-close" class="popover-close" type="button" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="comp-modal-stage">
+              <img id="conv-modal-img" alt="Vista previa del archivo convertido" />
+            </div>
+
+            <div class="comp-modal-foot">
+              <div id="conv-modal-nav" class="comp-modal-nav hidden-el">
+                <button id="conv-modal-prev" class="btn btn-secondary btn-sm-nav" type="button">←</button>
+                <span id="conv-modal-counter">1 / 1</span>
+                <button id="conv-modal-next" class="btn btn-secondary btn-sm-nav" type="button">→</button>
+              </div>
+
+              <button id="conv-modal-download" class="btn btn-primary btn-sm-dl" type="button" data-i18n="conv-btn-download">Descargar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer-band">
+      <span class="home-footer-copy" data-vsk="el-5i5cixs4m">© 2026 <span class="brand-wordmark">IvànMY</span> — <span data-i18n="home-footer-suffix">Todos los derechos reservados.</span></span>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

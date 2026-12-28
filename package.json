@@ -1,0 +1,24 @@
+{
+  "name": "ivanmy-tools",
+  "productName": "IvànMY Tools",
+  "description": "Minimalist web utility suite built with Vite: GenQR (static QR codes), Compress (PDF, images & Office), and Convert (local format conversion).",
+  "author": "IvànMY",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38",
+    "qr-code-styling": "^1.6.0-rc.1",
+    "upng-js": "^2.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
