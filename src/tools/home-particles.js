@@ -42,9 +42,6 @@ export function initHomeParticles(isHomeActive) {
   const darkLayer = document.getElementById('home-liquid-dark');
   if (!band || !svg || !idleLayer || !creamLayer || !darkLayer) return;
 
-  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  if (prefersReduced) return;
-
   const buttons = Array.from(band.querySelectorAll('.home-tool-btn'));
   if (!buttons.length) return;
 
