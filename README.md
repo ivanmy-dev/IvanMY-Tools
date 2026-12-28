@@ -3,17 +3,17 @@
 </p>
 
 <p align="center">
-  <a href="https://ivanmy.itch.io/tools" target="_blank"><img src="https://img.shields.io/badge/RUN_ON_ITCH.IO-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white" alt="Run on Itch.io"/></a>
-  <a href="https://ivanmy-dev.github.io" target="_blank"><img src="https://img.shields.io/badge/PORTFOLIO-F5F5DC?style=for-the-badge&logo=googlechrome&logoColor=111111" alt="Portfolio"/></a>
+  <a href="https://ivanmy.itch.io/tools" target="_blank"><img src="https://img.shields.io/badge/PROBAR_EN_ITCH.IO-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white" alt="Probar en Itch.io"/></a>
+  <a href="https://ivanmy-dev.github.io" target="_blank"><img src="https://img.shields.io/badge/PORTAFOLIO-F5F5DC?style=for-the-badge&logo=googlechrome&logoColor=111111" alt="Portafolio"/></a>
 </p>
 
-$$\color{#F5F5DC}{\text{Minimalist browser toolkit to generate static QR codes, compress files, and convert formats locally.}}$$
+$$\color{#F5F5DC}{\text{Herramientas web para crear códigos QR, comprimir y convertir archivos directo en tu navegador.}}$$
 
 ---
 
 <div align="center">
 
-### $$\color{#F5F5DC}{\text{INCLUDED TOOLS}}$$
+### $$\color{#F5F5DC}{\text{HERRAMIENTAS INCLUIDAS}}$$
 
 </div>
 
@@ -21,18 +21,18 @@ $$\color{#F5F5DC}{\text{Minimalist browser toolkit to generate static QR codes, 
   <tr>
     <td align="center" width="33%">
       <img src="icon-genqr.png" width="76" alt="GenQR"/><br>
-      <strong>GenQR (QR Codes)</strong><br><br>
-      Static QR codes that never expire. Customize dot & corner shapes, gradients, background color, and center logo with tracking-link cleanup, optional <code>is.gd</code> shortening, and PNG / JPG / SVG / GIF export.
+      <strong>GenQR</strong><br><br>
+      Crea códigos QR estáticos que no caducan. Personaliza su diseño, colores, degradados o agrega un logo al centro. Limpia enlaces de rastreo, permite acortar con <code>is.gd</code> y exporta en PNG, JPG, SVG o GIF animado.
     </td>
     <td align="center" width="33%">
-      <img src="icon-compresor.png" width="76" alt="Compress"/><br>
-      <strong>Compress</strong><br><br>
-      Client-side size reduction for PDFs, PNG (preserving alpha), JPG, WebP, SVG, and embedded images inside Word, PowerPoint, Excel, and Google Docs/OpenDocument files, with before/after preview.
+      <img src="icon-compresor.png" width="76" alt="Comprimir"/><br>
+      <strong>Comprimir</strong><br><br>
+      Reduce el peso de tus PDFs, imágenes y archivos de Word, PowerPoint, Excel o Google Docs para enviarlos sin problemas, con vista previa antes de descargar.
     </td>
     <td align="center" width="33%">
-      <img src="icon-convertidor.png" width="76" alt="Convert"/><br>
-      <strong>Convert</strong><br><br>
-      Convert documents, images, text, and spreadsheets directly in the browser across PDF, DOCX, PPTX, PNG, JPG, WEBP, TXT, MD, HTML, CSV, XLSX, and JSON with page or image previews.
+      <img src="icon-convertidor.png" width="76" alt="Convertir"/><br>
+      <strong>Convertir</strong><br><br>
+      Cambia el formato de tus documentos, imágenes, textos y hojas de cálculo directo en tu navegador entre PDF, Word, PowerPoint, imágenes y más, con vista previa incluida.
     </td>
   </tr>
 </table>
@@ -41,7 +41,7 @@ $$\color{#F5F5DC}{\text{Minimalist browser toolkit to generate static QR codes, 
 
 <div align="center">
 
-### $$\color{#F5F5DC}{\text{TECH STACK}}$$
+### $$\color{#F5F5DC}{\text{TECNOLOGÍAS}}$$
 
 <p>
   <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
@@ -52,34 +52,25 @@ $$\color{#F5F5DC}{\text{Minimalist browser toolkit to generate static QR codes, 
 
 </div>
 
-Key libraries used locally in the browser:
-- `qr-code-styling` + `gifshot` for static and animated QR rendering
-- `pdf-lib`, `pdfjs-dist`, `upng-js`, and `jszip` for client-side PDF, image, Office, and archive compression/conversion
-
----
-
-### Local Development
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run local dev server
-npm run dev
-
-# 3. Build production bundle (dist/)
-npm run build
-
-# 4. Package ready-to-upload itch.io web zip
-node pack-itchio.mjs
-```
+Librerías usadas para procesar todo desde el navegador:
+- `qr-code-styling` y `gifshot` para crear los códigos QR y exportarlos en imagen o GIF animado.
+- `pdf-lib`, `pdfjs-dist`, `upng-js` y `jszip` para comprimir y convertir PDFs, imágenes y documentos.
 
 ---
 
 <div align="center">
 
-### $$\color{#F5F5DC}{\text{CREDITS}}$$
+### $$\color{#F5F5DC}{\text{CRÉDITOS}}$$
 
-Made by **[IvànMY](https://ivanmy.itch.io/)** · Bilingual UI (**EN / ES**) · Processed locally in the browser
+Proyecto creado por **[IvànMY](https://ivanmy.itch.io/)**
+
+Disponible en **Español e Inglés** · Gratis, sin instalaciones y directo en tu navegador
+
+<p>
+  <a href="https://ivanmy.itch.io/" target="_blank">Itch.io</a> ·
+  <a href="https://ivanmy-dev.github.io" target="_blank">Portafolio</a> ·
+  <a href="https://www.linkedin.com/in/-ivanmy" target="_blank">LinkedIn</a> ·
+  <a href="https://www.instagram.com/_ivanmy/" target="_blank">Instagram</a>
+</p>
 
 </div>
