@@ -8,18 +8,18 @@
 </p>
 
 <p align="center">
-  <a href="#español">Español</a> · <a href="#english">English</a>
+  <a href="#es">ES</a> · <a href="#en">EN</a>
 </p>
 
 ---
 
-<a id="español"></a>
+<a id="es"></a>
 
 $$\color{#F5F5DC}{\text{Herramientas web para crear códigos QR, comprimir y convertir archivos en el navegador.}}$$
 
 <div align="center">
 
-### $$\color{#F5F5DC}{\text{ESPAÑOL}}$$
+### $$\color{#F5F5DC}{\text{ES}}$$
 
 </div>
 
@@ -45,13 +45,13 @@ $$\color{#F5F5DC}{\text{Herramientas web para crear códigos QR, comprimir y con
 
 ---
 
-<a id="english"></a>
+<a id="en"></a>
 
 $$\color{#F5F5DC}{\text{Web tools to create static QR codes, compress files, and convert formats in the browser.}}$$
 
 <div align="center">
 
-### $$\color{#F5F5DC}{\text{ENGLISH}}$$
+### $$\color{#F5F5DC}{\text{EN}}$$
 
 </div>
 
